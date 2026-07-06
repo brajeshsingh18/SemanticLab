@@ -147,9 +147,14 @@ def fetch_length_features(q1: str, q2: str):
 
     longest = list(distance.lcsubstrings(q1, q2))
 
-    length_features[2] = len(longest[0]) / (
+    longest = list(distance.lcsubstrings(q1, q2))
+
+    if longest:
+        length_features[2] = len(longest[0]) / (
         min(len(q1), len(q2)) + 1
-    )
+        )
+    else:
+        length_features[2] = 0
 
     return length_features
 
