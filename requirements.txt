@@ -10,3 +10,7 @@ matplotlib
 seaborn
 distance
 streamlit
+gensim
+sentence-transformers
+catboost
+lightgbm
