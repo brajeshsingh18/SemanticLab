@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.sparse import hstack, csr_matrix
 
-from data_loader import (
+from training.data_loader import (
     load_classical_features,
     load_bow_features,
     load_tfidf_features,

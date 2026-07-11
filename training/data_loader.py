@@ -41,3 +41,6 @@ def load_similarity_features():
 def load_split_indices():
     split = np.load("data/processed/split_indices.npz")
     return (split["train_idx"],split["test_idx"])
+
+def load_cross_encoder_scores():
+    return np.load("data/processed/cross_encoder/scores.npy")

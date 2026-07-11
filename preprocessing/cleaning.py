@@ -2,26 +2,19 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-
 import re
 from bs4 import BeautifulSoup
-
 import warnings
 from sklearn.feature_extraction.text import CountVectorizer
-
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 from fuzzywuzzy import fuzz
-
-# Idempotent: nltk.download is a no-op if the corpus is already present.
 for resource in ('stopwords', 'punkt', 'wordnet', 'omw-1.4'):
     nltk.download(resource, quiet=True)
-
 STOPWORDS = set(stopwords.words('english'))
 lemmatizer = WordNetLemmatizer()
 
-# Common English contractions → expanded form. Extend as needed.
 CONTRACTIONS = {
     "ain't": "am not", "aren't": "are not", "can't": "can not", "can't've": "can not have",
     "could've": "could have", "couldn't": "could not", "didn't": "did not", "doesn't": "does not",
@@ -44,35 +37,20 @@ CONTRACTIONS = {
     "you're": "you are", "you've": "you have",
 }
 
-# Regex pieces used by preprocess(). Built once for efficiency.
 HTML_RE = re.compile(r'<.*?>')
 URL_RE = re.compile(r'https?://\S+|www\.\S+')
 NON_ALPHA_RE = re.compile(r'[^a-z\s]')
 WS_RE = re.compile(r'\s+')
-# Word boundaries so "can't" matches but "shoeless" doesn't.
 CONTRACTIONS_RE = re.compile(r'\b(' + '|'.join(re.escape(k) for k in CONTRACTIONS.keys()) + r')\b')
 
-
 def preprocess(q, remove_stopwords: bool = False, lemmatize: bool = True) -> str:
-    """Normalize a single question string.
-
-    Steps: strip HTML → strip URLs → lowercase → expand contractions → keep a-z
-    only → collapse whitespace → (optional) remove stopwords → (optional) lemmatize.
-    Non-string / NaN inputs return ''.
-    """
     q = str(q).lower().strip()
-    
-    # Replace certain special characters with their string equivalents
     q = q.replace('%', ' percent')
     q = q.replace('$', ' dollar ')
     q = q.replace('₹', ' rupee ')
     q = q.replace('€', ' euro ')
     q = q.replace('@', ' at ')
-    
-    # The pattern '[math]' appears around 900 times in the whole dataset.
     q = q.replace('[math]', '')
-    
-    # Replacing some numbers with string equivalents (not perfect, can be done better to account for more cases)
     q = q.replace(',000,000,000 ', 'b ')
     q = q.replace(',000,000 ', 'm ')
     q = q.replace(',000 ', 'k ')
