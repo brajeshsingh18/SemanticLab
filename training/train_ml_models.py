@@ -10,9 +10,9 @@ embeddings=["bow","tfidf","word2vec","fasttext","sentence transformer"]
 
 from sklearn.model_selection import train_test_split
 
-from data_loader import load_labels,load_split_indices
-from feature_builder import build_features
-from preparing_training import train_models
+from training.data_loader import load_labels,load_split_indices
+from training.feature_builder import build_features
+from training.preparing_training import train_models
 
 train_idx, test_idx = load_split_indices()
 

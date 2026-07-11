@@ -14,56 +14,18 @@ from catboost import CatBoostClassifier
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-
-from sklearn.metrics import (
-    RocCurveDisplay,
-    ConfusionMatrixDisplay
-)
+from sklearn.metrics import (RocCurveDisplay,ConfusionMatrixDisplay)
 
 def get_models(use_naive_bayes=True):
 
     models = {
 
-        "logistic_regression": LogisticRegression(
-            max_iter=1000,
-            random_state=42,
-            n_jobs=-1
-        ),
-
-        "linear_svm": LinearSVC(
-            random_state=42,
-            max_iter=2000
-        ),
-
-        "random_forest": RandomForestClassifier(
-            n_estimators=300,
-            random_state=42,
-            n_jobs=-1
-        ),
-
-        "xgboost": XGBClassifier(
-            n_estimators=300,
-            learning_rate=0.1,
-            max_depth=6,
-            random_state=42,
-            eval_metric="logloss",
-            tree_method="hist",
-            n_jobs=-1
-        ),
-
-        "lightgbm": LGBMClassifier(
-            n_estimators=300,
-            learning_rate=0.1,
-            random_state=42,
-            n_jobs=-1
-        ),
-
-        "catboost": CatBoostClassifier(
-            iterations=300,
-            learning_rate=0.1,
-            verbose=False,
-            random_seed=42
-        )
+        "logistic_regression": LogisticRegression(max_iter=1000,random_state=42,n_jobs=-1),
+        "linear_svm": LinearSVC(random_state=42,max_iter=2000),
+        "random_forest": RandomForestClassifier(n_estimators=300,random_state=42,n_jobs=-1),
+        "xgboost": XGBClassifier(n_estimators=300,learning_rate=0.1,max_depth=6,random_state=42,eval_metric="logloss",tree_method="hist",n_jobs=-1),
+        "lightgbm": LGBMClassifier(n_estimators=300,learning_rate=0.1,random_state=42,n_jobs=-1),
+        "catboost": CatBoostClassifier(iterations=300,learning_rate=0.1,verbose=False,random_seed=42)
     }
     if use_naive_bayes:
         models["naive_bayes"] = MultinomialNB()

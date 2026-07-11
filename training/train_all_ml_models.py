@@ -1,4 +1,4 @@
-from train_ml_models import train_pipeline
+from training.train_ml_models import train_pipeline
 
 EMBEDDINGS = ["bow","tfidf","word2vec","fasttext","sentence_transformer"]
 
